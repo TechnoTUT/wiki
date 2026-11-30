@@ -327,7 +327,7 @@ app.get("/:rest{(load|api|rest|thumb|opensearch_desc|img_auth)\\.php}", (c) => c
 app.get("/:rest{(load|api|rest|thumb|opensearch_desc|img_auth)\\.php/.*}", (c) => c.text("Gone", 410));
 app.get("*", async (c) => {
   const url = new URL(c.req.url);
-  if (/^\/(@|src\/|shared\/|node_modules\/|favicon|logo(_dark)?\.svg)/.test(url.pathname)) {
+  if (/^\/(@|src\/|shared\/|node_modules\/|favicon|logo(_dark)?\.svg|theme\.js)/.test(url.pathname)) {
     const r = await c.env.ASSETS.fetch(c.req.raw);
     return new Response(r.body, r);
   }
@@ -346,7 +346,9 @@ app.get("*", async (c) => {
     .transform(new Response(shell.body, { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache", "Content-Security-Policy": CSP } }));
   return res;
 });
+// Zaraz itself is same-origin (/cdn-cgi/zaraz/); these are the endpoints its Google Analytics tool sends to.
+const ANALYTICS = "https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://www.google.com https://www.google.co.jp";
 const CSP = import.meta.env.DEV ? "default-src * 'unsafe-inline' 'unsafe-eval' data: ws:" :
-  "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'self'; base-uri 'none'; form-action 'self'; object-src 'none'";
+  `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: ${ANALYTICS}; connect-src 'self' ${ANALYTICS}; frame-ancestors 'self'; base-uri 'none'; form-action 'self'; object-src 'none'`;
 
 export default { fetch: app.fetch } satisfies ExportedHandler<Env>;
