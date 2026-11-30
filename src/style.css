@@ -1,7 +1,7 @@
-/* palette and header follow TechnoTUT/dmxctl */
+/* header and light palette follow TechnoTUT/dmxctl, dark palette follows TechnoTUT/technotut.net */
 :root { --bg:#fff; --page:#f8fafc; --head:rgb(255 255 255 / .9); --fg:#0f172a; --mut:#64748b; --line:#e2e8f0; --soft:#f1f5f9; --link:#1558b0; --new:#b4232c; --pos:#047857; --accent:#c7000a; color-scheme: light dark; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0f172a; --page:#020617; --head:rgb(15 23 42 / .85); --fg:#f1f5f9; --mut:#94a3b8; --line:#2c3a50; --soft:#1e293b; --link:#7db4ff; --new:#ff8a80; --pos:#34d399; color-scheme:dark; } }
-:root[data-theme="dark"] { --bg:#0f172a; --page:#020617; --head:rgb(15 23 42 / .85); --fg:#f1f5f9; --mut:#94a3b8; --line:#2c3a50; --soft:#1e293b; --link:#7db4ff; --new:#ff8a80; --pos:#34d399; color-scheme:dark; } :root[data-theme="light"] { color-scheme:light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0c0c0c; --page:#050505; --head:rgb(5 5 5 / .88); --fg:#fff; --mut:#9ca3af; --line:rgb(255 255 255 / .14); --soft:#191919; --link:#7db4ff; --new:#ff858b; --pos:#34d399; color-scheme:dark; } }
+:root[data-theme="dark"] { --bg:#0c0c0c; --page:#050505; --head:rgb(5 5 5 / .88); --fg:#fff; --mut:#9ca3af; --line:rgb(255 255 255 / .14); --soft:#191919; --link:#7db4ff; --new:#ff858b; --pos:#34d399; color-scheme:dark; } :root[data-theme="light"] { color-scheme:light; }
 * { box-sizing: border-box; }
 html { scroll-padding-top:5.5rem; accent-color:var(--accent); }
 body { margin:0; background:var(--page); color:var(--fg); font:16px/1.7 -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif; }
