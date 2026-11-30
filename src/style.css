@@ -1,6 +1,7 @@
 /* palette and header follow TechnoTUT/dmxctl */
 :root { --bg:#fff; --page:#f8fafc; --head:rgb(255 255 255 / .9); --fg:#0f172a; --mut:#64748b; --line:#e2e8f0; --soft:#f1f5f9; --link:#1558b0; --new:#b4232c; --pos:#047857; --accent:#c7000a; color-scheme: light dark; }
-@media (prefers-color-scheme: dark) { :root { --bg:#0f172a; --page:#020617; --head:rgb(15 23 42 / .85); --fg:#f1f5f9; --mut:#94a3b8; --line:#2c3a50; --soft:#1e293b; --link:#7db4ff; --new:#ff8a80; --pos:#34d399; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0f172a; --page:#020617; --head:rgb(15 23 42 / .85); --fg:#f1f5f9; --mut:#94a3b8; --line:#2c3a50; --soft:#1e293b; --link:#7db4ff; --new:#ff8a80; --pos:#34d399; color-scheme:dark; } }
+:root[data-theme="dark"] { --bg:#0f172a; --page:#020617; --head:rgb(15 23 42 / .85); --fg:#f1f5f9; --mut:#94a3b8; --line:#2c3a50; --soft:#1e293b; --link:#7db4ff; --new:#ff8a80; --pos:#34d399; color-scheme:dark; } :root[data-theme="light"] { color-scheme:light; }
 * { box-sizing: border-box; }
 html { scroll-padding-top:5.5rem; accent-color:var(--accent); }
 body { margin:0; background:var(--page); color:var(--fg); font:16px/1.7 -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif; }
@@ -8,6 +9,9 @@ body { margin:0; background:var(--page); color:var(--fg); font:16px/1.7 -apple-s
 a { color:var(--link); text-decoration:none; } a:hover { text-decoration:underline; } a.new { color:var(--new); }
 header { position:sticky; top:0; z-index:30; display:flex; flex-wrap:wrap; gap:.6rem 1.2rem; align-items:center; padding:.75rem 1rem; background:var(--head); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); box-shadow:0 1px 2px rgb(0 0 0 / .05); }
 .brand { display:flex; flex-shrink:0; align-items:center; gap:.75rem; color:var(--fg); } .brand:hover { text-decoration:none; } .brand img { display:block; height:2.5rem; width:auto; max-width:none; }
+.brand .on-dark { display:none; } :root[data-theme="dark"] .brand .on-light { display:none; } :root[data-theme="dark"] .brand .on-dark { display:block; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand .on-light { display:none; } :root:not([data-theme="light"]) .brand .on-dark { display:block; } }
+button.theme { display:grid; place-items:center; padding:.5rem; background:none; color:var(--mut); } button.theme:hover { background:var(--soft); }
 .brand .rule { width:1px; height:2rem; background:var(--line); } .brand .name { display:flex; flex-direction:column; line-height:1.35; } .brand strong { font-size:.9rem; }
 .search { display:flex; gap:.3rem; flex:1; max-width:26rem; } .search input { flex:1; min-width:0; }
 .user { display:flex; flex-wrap:wrap; gap:.9rem; margin-left:auto; font-size:.9rem; align-items:center; }
@@ -35,4 +39,4 @@ ul.gallery { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:1rem;
 .toc { display:inline-block; border:1px solid var(--line); background:var(--soft); padding:.6rem 1rem; margin:.6rem 0; font-size:.92rem; max-width:100%; } .toc ul { list-style:none; margin:.3rem 0 0; padding:0; }
 pre { background:var(--soft); padding:.6rem .8rem; overflow-x:auto; } .diff pre { margin:0; padding:.05rem .6rem; white-space:pre-wrap; } .diff .add { background:color-mix(in srgb, #1a9c5b 24%, var(--bg)); } .diff .del { background:color-mix(in srgb, #d33 22%, var(--bg)); }
 .revs { padding-left:1.1rem; } .results li { margin-bottom:.7rem; } .p { margin:1em 0; } blockquote { border-left:3px solid var(--line); margin-left:0; padding-left:1rem; }
-@media (max-width: 720px) { .cols { grid-template-columns:minmax(0,1fr); } aside { flex-direction:row; flex-wrap:wrap; padding:.3rem 1rem .8rem; gap:.3rem .9rem; } .content { padding:1rem; margin:0 .6rem 1rem; } header { position:static; } html { scroll-padding-top:0; } .cols { padding-top:.6rem; } .search { flex-basis:100%; max-width:none; order:3; } figure.right, figure.left { float:none; margin:.8rem 0; } .user { margin-left:auto; } }
+@media (max-width: 720px) { .cols { grid-template-columns:minmax(0,1fr); } aside { flex-direction:row; flex-wrap:wrap; padding:.3rem 1rem .8rem; gap:.3rem .9rem; } .content { padding:1rem; margin:0 .6rem 1rem; } header { position:static; } html { scroll-padding-top:0; } .cols { padding-top:.6rem; } .search { flex-basis:100%; max-width:none; order:3; } figure.right, figure.left { float:none; margin:.8rem 0; } .user { margin-left:0; order:2; } button.theme { margin-left:auto; } .search { order:3; } }

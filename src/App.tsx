@@ -50,10 +50,8 @@ export function App() {
     <div className="app" onClick={click}>
       <header>
         <Link to={pathOf(MAIN_PAGE)} className="brand">
-          <picture>
-            <source srcSet="/logo_dark.svg" media="(prefers-color-scheme: dark)" />
-            <img src="/logo.svg" alt="TechnoTUT" width="160" height="40" />
-          </picture>
+          <img className="on-light" src="/logo.svg" alt="TechnoTUT" width="160" height="40" />
+          <img className="on-dark" src="/logo_dark.svg" alt="TechnoTUT" width="160" height="40" />
           <span className="rule" />
           <span className="name"><strong>Wiki</strong></span>
         </Link>
@@ -69,6 +67,7 @@ export function App() {
             <Link to={sp("ログイン") + "?" + q({ returnto: title ? fullTitle(title) : "" })}>ログイン</Link>
           </>}
         </nav>
+        <ThemeSwitch />
       </header>
       <div className="cols">
         <aside>
@@ -84,6 +83,31 @@ export function App() {
       </div>
       <footer><T t="TechnoTUT_Wiki:TechnoTUT_Wikiについて" label={`${SITE}について`} /> · <T t="TechnoTUT_Wiki:免責事項" label="免責事項" /></footer>
     </div>
+  );
+}
+function ThemeSwitch() {
+  const [dark, setDark] = useState(() => {
+    const t = document.documentElement.dataset.theme;
+    return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  });
+  useEffect(() => {
+    const mq = matchMedia("(prefers-color-scheme: dark)");
+    const f = () => { if (!document.documentElement.dataset.theme) setDark(mq.matches); };
+    mq.addEventListener("change", f);
+    return () => mq.removeEventListener("change", f);
+  }, []);
+  const toggle = () => {
+    const next = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch { /* applies to this page only */ }
+    setDark(!dark);
+  };
+  return (
+    <button className="theme" role="switch" aria-checked={dark} aria-label="ダークモード" title="テーマを切り替える" onClick={toggle}>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        {dark ? <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></> : <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" />}
+      </svg>
+    </button>
   );
 }
 const Err = ({ m }: { m: string }) => <p className="error" role="alert">{m}</p>;
