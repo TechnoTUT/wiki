@@ -327,7 +327,7 @@ app.get("/:rest{(load|api|rest|thumb|opensearch_desc|img_auth)\\.php}", (c) => c
 app.get("/:rest{(load|api|rest|thumb|opensearch_desc|img_auth)\\.php/.*}", (c) => c.text("Gone", 410));
 app.get("*", async (c) => {
   const url = new URL(c.req.url);
-  if (/^\/(@|src\/|shared\/|node_modules\/|favicon|logo\.svg)/.test(url.pathname)) {
+  if (/^\/(@|src\/|shared\/|node_modules\/|favicon|logo(_dark)?\.svg)/.test(url.pathname)) {
     const r = await c.env.ASSETS.fetch(c.req.raw);
     return new Response(r.body, r);
   }
