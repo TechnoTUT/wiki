@@ -49,7 +49,14 @@ export function App() {
   return (
     <div className="app" onClick={click}>
       <header>
-        <Link to={pathOf(MAIN_PAGE)} className="brand"><img src="/logo.svg" alt="TechnoTUT" width="120" height="30" />Wiki</Link>
+        <Link to={pathOf(MAIN_PAGE)} className="brand">
+          <picture>
+            <source srcSet="/logo_dark.svg" media="(prefers-color-scheme: dark)" />
+            <img src="/logo.svg" alt="TechnoTUT" width="160" height="40" />
+          </picture>
+          <span className="rule" />
+          <span className="name"><strong>Wiki</strong><small>wiki.technotut.net</small></span>
+        </Link>
         <Search initial={params.get("q") ?? ""} />
         <nav className="user">
           {me.user ? <>
