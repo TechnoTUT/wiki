@@ -17,3 +17,9 @@ wiki.technotut.net を MediaWiki 1.44 (PHP + MariaDB) から置き換える、Cl
 ## 設定
 
 `ALLOW_SIGNUP` を `"false"` にするとアカウント作成を停止できます。
+
+## 自動デプロイ
+
+`main` に push すると GitHub Actions がテスト、D1 マイグレーション、デプロイを順に行います。
+リポジトリの Secret に `CLOUDFLARE_API_TOKEN` が必要です (権限: Workers Scripts 編集、D1 編集、Workers R2 Storage 編集)。
+マイグレーションはデプロイより先に適用されるため、稼働中の版でも動く後方互換な変更にしてください。
