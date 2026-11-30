@@ -55,7 +55,7 @@ export function App() {
             <img src="/logo.svg" alt="TechnoTUT" width="160" height="40" />
           </picture>
           <span className="rule" />
-          <span className="name"><strong>Wiki</strong><small>wiki.technotut.net</small></span>
+          <span className="name"><strong>Wiki</strong></span>
         </Link>
         <Search initial={params.get("q") ?? ""} />
         <nav className="user">
