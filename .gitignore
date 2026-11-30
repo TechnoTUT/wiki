@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars*
+.env*
+# exported production data (password hashes, e-mail addresses) must never be committed
+/import-data/
+*.sql.local

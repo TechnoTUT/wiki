@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "technotut-wiki",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-30",
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "none",
+    "run_worker_first": ["/*", "!/assets/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "technotut-wiki", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+  ],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "technotut-wiki-files" }],
+  "vars": { "ALLOW_SIGNUP": "true" },
+  "observability": { "enabled": true, "traces": { "enabled": true } }
+}
