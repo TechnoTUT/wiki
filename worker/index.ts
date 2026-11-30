@@ -14,6 +14,11 @@ app.onError((e, c) => {
   return c.json({ error: "サーバーエラーが発生しました" }, 500);
 });
 app.use(async (c, next) => {
+  const url = new URL(c.req.url);
+  if (url.protocol === "http:" && url.hostname.includes(".")) {
+    url.protocol = "https:";
+    return c.redirect(url.href, 301);
+  }
   await next();
   c.res.headers.set("X-Content-Type-Options", "nosniff");
   c.res.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
